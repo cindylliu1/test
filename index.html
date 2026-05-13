@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="task-card" aria-labelledby="app-title">
+      <header>
+        <div>
+          <h1 id="app-title">Task Manager</h1>
+          <p>Keep your daily tasks organized. Add, complete, and remove tasks with a fast accessible interface.</p>
+        </div>
+        <div class="task-meta">
+          <label for="task-input">
+            New task
+          </label>
+          <button type="button" class="clear-button" id="clear-completed">Clear completed</button>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">Light mode</button>
+        </div>
+      </header>
+
+      <form id="task-form" class="task-form" aria-describedby="form-description task-error" novalidate>
+        <p id="form-description" class="screen-reader-only">Enter a new task description and submit to add it to the list.</p>
+        <div class="form-row">
+          <input
+            type="text"
+            id="task-input"
+            class="task-input"
+            aria-label="Task description"
+            aria-describedby="task-error"
+            placeholder="Enter a new task..."
+            required
+          />
+          <button type="submit">Add task</button>
+        </div>
+        <p id="task-error" class="form-error" aria-live="polite"></p>
+      </form>
+
+      <div class="filters" role="group" aria-label="Task filters">
+        <button type="button" class="filter-button active" data-filter="all">All</button>
+        <button type="button" class="filter-button" data-filter="pending">Pending</button>
+        <button type="button" class="filter-button" data-filter="completed">Completed</button>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-live="polite" aria-label="Task list"></ul>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p>No tasks yet. Add your first task above to begin managing your day.</p>
+      </div>
+
+      <div class="footer">
+        <p><strong id="remaining-count">0 tasks remaining</strong></p>
+        <p>Accessible, responsive, and easy to use.</p>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
